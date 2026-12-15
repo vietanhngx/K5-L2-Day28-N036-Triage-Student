@@ -157,7 +157,7 @@
   {
     "ep": "05-cls-L1447-33",
     "root_cause": "MDL",
-    "evidence": "Nhãn class 2 ở f33. Cả v1 và v2 đều đoán class 1 ở f33, nhưng đoán class 2 ở f31 và f34. Kích thước nhãn qua 5 frame: rộng 2,22–2,40 m, cao 2,13–2,48 m, khớp trung vị class 2 (2,36/2,43), xa class 1 (1,80/1,55). Vậy class 2 đúng, đây là lỗi nhầm class chung của mô hình ở f33 (62 điểm, 62,8 m), không phải suy giảm của v2. Có thêm một lỗi nhãn riêng: track tự đổi sang class 1 ở f35 dù kích thước không đổi. Khuyến nghị set_class class 2 cho f35."
+    "evidence": "Ở frame 33, nhãn L1447 (class 2) bị ghép với hộp dự đoán thừa 20338 (class 1), trong khi hộp 20327 (class 2) chồng cùng chỗ; IoU gần như hòa, 0,830 so với 0,828. Bỏ nhãn trùng L1459 (IoU 0,995 với L1447) rồi ghép lại thì lỗi class vẫn còn ở cả v1 và v2, nên nhãn trùng không trực tiếp gây ra episode này. Giả thuyết còn lại là PRC: cả bộ có 31 cặp nhãn trùng (IoU ≥ 0,7), 28 cặp là class 1 và class 2. Phép đo phân biệt: đối chiếu nguồn và timestamp của các cặp trùng."
   },
   {
     "ep": "05-cls-L1459-33",
@@ -192,7 +192,7 @@
   {
     "ep": "05-size-L1187-7",
     "root_cause": "MDL",
-    "evidence": "Ở frame 7, v2 dài 4,49 m so với nhãn 7,00 m (tỉ lệ 0,64, IoU 0,63). v1 dài 7,24 m (IoU 0,91). Tỉ lệ v2 / v1 là 4,49 / 7,24 = 0,62, đúng hệ số co chung của v2 trên class 3 (125/125 hộp class 3 có tỉ lệ dưới 0,75, trung vị 0,62; v1 có trung vị 1,00). Hộp ở xa 68 m, có 26 điểm. Giả thuyết còn lại là LBL: từ frame 8, track L1187 đổi class 3 → 1 và kích thước 7,00 × 2,57 × 2,72 → 4,52 × 1,89 × 1,61, và 4/5 frame mang kích thước xe con. Nếu frame 7 mới là frame gán sai thì lỗi size là do nhãn. Phép đo phân biệt: đo chiều dài cụm điểm đầy đủ ở frame 7 và frame 9. Bản điểm đã lấy mẫu trong gói (bev_points) không có điểm nào trong hộp, nên chưa đo được. Đề xuất đẩy track này sang Phong để soát sự nhất quán class và kích thước."
+    "evidence": "v2 co ngắn chiều dài hộp: ở frame 7 v2 dài 4,49 m, v1 dài 7,24 m, tỉ lệ v2/v1 = 0,62, đúng hệ số co class 3 của v2 (125/125 hộp class 3 đã khớp có tỉ lệ dài dưới 0,75, trung vị 0,62; v1 là 0/125). v1 chạy trên cùng dữ liệu có IoU 0,91 với nhãn. Giả thuyết còn lại là LBL: riêng frame 7 nhãn là class 3 dài 7,00 m, các frame khác của track là class 1 dài 4,4–4,5 m. Phép đo phân biệt: độ trải điểm LiDAR dọc thân xe ở frame 7."
   },
   {
     "ep": "05-size-L1364-26",
