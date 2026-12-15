@@ -52,6 +52,8 @@ Nhóm không sửa nhãn nào để khớp với dự đoán v2. Không đưa đ
 
 **Nhãn thiếu, ghi thành khuyến nghị vì `fixes.csv` không có thao tác thêm nhãn.** Trong T4, Phong gán LBL cho một episode `fp`: vật ở gần, nhiều điểm LiDAR, được dự đoán nhiều frame liền nhưng không có hộp nhãn. Quét toàn bộ dữ liệu theo cùng tiêu chí, có 44 hộp thuộc 10 track v2 thỏa cả ba điều kiện: v1 và v2 đều dự đoán có vật ở cùng chỗ (IoU ≥ 0,3), hộp có ít nhất 20 điểm LiDAR, và không khớp nhãn nào. Phân bố: seq01 16, seq03 5, seq04 11, seq05 12. Đã loại 96 hộp nằm trong đoạn lệch frame seq03 f22–30, vì ở đó dự đoán bị tính là dư chỉ do nhãn lệch. Khuyến nghị: đội gán nhãn rà 10 track này trên BEV và thêm nhãn nếu có vật thật. Sau đó đo lại precision của cả hai bản trên cùng bộ nhãn đã bổ sung. Không thêm nhãn theo dự đoán khi chưa xem điểm LiDAR.
 
+**Track nhãn bị tách ID và có một frame lệch class (Tùng), ghi thành khuyến nghị.** Ở sequence_05, một track xe con bị tách thành hai ID giữa chừng, dù quỹ đạo liền mạch (cùng làn, không có khoảng đứt). Trong track đó có đúng 1 frame được gán class 3, với chiều dài khoảng 1,6 lần các frame còn lại (các frame khác là xe con 4,3–4,5 m). Lỗi nhãn này không gây ra episode `size` ở cùng frame: episode đó vẫn là MDL, vì tỉ lệ chiều dài v2/v1 đúng bằng hệ số co 0,62 của phát hiện 6. v1 cũng dự đoán class 3 ở frame đó, nên nhóm chưa xác định được chiều dài thật và không đưa vào `fixes.csv`. Khuyến nghị: đội gán nhãn đo chiều dài vật bằng điểm LiDAR ở frame đó, sửa class và kích thước nếu là xe con, rồi gộp hai ID thành một track.
+
 ## Phát hiện
 
 | # | Nguyên nhân gốc | Bằng chứng (số) | Khuyến nghị | Ưu tiên |
