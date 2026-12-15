@@ -6,13 +6,13 @@
 
 ## Việc đã thực hiện
 
-- **T1:** chạy `check_setup.py` và chạy thử `sequence_01`.
-- **T2:** chạy `evalkit` cho v1 và v2 theo giao thức công bố, rồi đổi từng yếu tố (`--iou 0.5`, `--consecutive-idsw`). Ghi kết quả gộp và từng sequence vào `ket-qua/metrics_repro.md`. Tám số gộp khớp số công bố: recall 83,4% (5683/6816) → 79,8% (5438/6816), precision 96,8% (5683/5869) → 95,9% (5438/5673), IDSW 49 → 94, Frag 207 → 225.
-- **T3:** làm lát class 1–5, rồi ghép lát khoảng cách (Phú), lát số điểm LiDAR (Phong), lát vị trí trong sequence và khoảng đứt (Tùng), đoạn nhiều track cùng lỗi (Việt Anh) vào `ket-qua/slices.md`. Phát hiện chính: class 5 chỉ có 522/6816 hộp nhãn nhưng chiếm 210/245 hộp v2 làm mất. Recall class 5 giảm từ 84,5% (441/522) xuống 44,3% (231/522).
-- **T4:** phân loại episode 1–8 trong mẫu `N036`, rồi gửi phần của mình cho Việt Anh ghép vào `ket-qua/triage.json`. Phản biện chéo  episode của Việt Anh. 
-- **T5:** tính recall có trọng số theo class (class 4–5 trọng số 2, class 1–3 trọng số 1), dùng cùng một bộ trọng số cho v1 và v2: v1 = 83,5% (7231/8658), v2 = 78,1% (6762/8658). Chênh lệch tăng từ 3,6 điểm lên 5,4 điểm. Kết quả nằm trong `report/team/group_report.md`.
-- **T6:** soát các số trong báo cáo nhóm, `decision.md` và slide, đối chiếu với `metrics_repro.md` và `slices.md`. Báo Phú sửa các chỗ lệch. 
-- **T7:** trình bày slide 2–3 (tái lập số liệu và cắt lát).
+- **T1** — chạy `check_setup.py` và chạy thử `sequence_01`.
+- **T2** — Mình chạy độc lập `evalkit` cho v1 và v2 trên từng sequence và kiểm số gộp. Kết quả khớp với bản đầu của [metrics_repro.md](../../ket-qua/metrics_repro.md) do Việt Anh đưa lên repo. Mình cũng chạy lại hai phép thử Việt Anh ghi trong bản đó, với IoU 0,5 và với cách đếm IDSW chỉ ở frame liền kề. Phong đối chiếu độc lập và xác nhận khớp 60/60 ô số đếm.
+- **T3** — Mình tính recall theo class 1–5 và ghép các lát vào [slices.md](../../ket-qua/slices.md), bản đầu do Việt Anh đưa lên repo. Phú gửi lát khoảng cách, Phong gửi lát số điểm LiDAR, Tùng làm lát vị trí trong sequence và quanh khoảng đứt, Việt Anh phân tích đoạn nhiều track cùng lỗi và thử lệch frame. Class 5 chiếm 522/6816 hộp nhãn và 210/245 hộp v2 làm mất. Recall class 5 giảm từ 84,5% (441/522) xuống 44,3% (231/522).
+- **T4** — Mình gửi Việt Anh phần phân loại episode 1–8 của mẫu `N036` gồm 4 MDL, 2 LBL và 2 SNS. Bản chốt [triage.json](../../ket-qua/triage.json) giữ nguyên mã và bằng chứng của cả 8/8 mục. Tùng phản biện 8 episode của mình, còn mình soát 8 episode của Việt Anh (mục 9–16). Với `02-size-L1140-4`, mình tạm đề xuất LBL. Việt Anh đối chiếu tỉ lệ trung vị chiều dài hộp dự đoán so với hộp nhãn trên 9 frame, được 0,99 ở v1 và 0,61 ở v2, rồi chốt MDL vì v2 dự đoán hộp ngắn hơn rõ rệt.
+- **T5** — Mình kiểm lại tử số và mẫu số của phần recall có trọng số do Phú viết trong [báo cáo nhóm](group_report.md). Với trọng số 2 cho class 4–5 và 1 cho class 1–3, mình đối chiếu được 7231/8658 (83,5%) ở v1 và 6762/8658 (78,1%) ở v2. Mức giảm là 5,4 điểm phần trăm, so với 3,6 điểm ở recall thường.
+- **T6** — Mình soát số trong [báo cáo nhóm](group_report.md), [bản quyết định](../../ket-qua/decision.md) và [5 slide](../../ket-qua/present.pdf). Mình đối chiếu bảng chỉ số, các lát, mẫu 40 episode và số thao tác sửa nhãn với dữ liệu của nhóm. Mình kiểm lại lát gần xe, đủ điểm và ngoài vùng khoảng đứt. Trong 147 hộp v2 làm mất ở lát này, 125 thuộc class 5 và 22 thuộc các class khác.
+- **T7** — trình bày slide 2–3 (tái lập số liệu và cắt lát).
 
 ## Kiểm chứng và điều đã học
 
@@ -26,4 +26,4 @@
   - Một chỉ số gộp (−3,6 điểm) che mất việc suy giảm tập trung vào một class. Cắt theo class và đặt một lát đối chứng cùng điều kiện mới tách được "dữ liệu khó" khỏi "mô hình kém".
   - Lỗi chung cho cả hai bản, như nhãn lệch 1 frame ở `sequence_03` frame 22–30 (recall 7,6% ở cả hai bản), hạ recall tuyệt đối nhưng không giải thích được chênh lệch giữa hai bản.
   - IDSW phụ thuộc nhiều vào cách đếm (49 → 94, hoặc 27 → 51 nếu chỉ đếm ở frame liền kề), nên phải ghi rõ định nghĩa đi kèm số.
-- **Dùng AI:** coach đã cho phép. Mỗi con số mình đều đối chiếu lại với kết quả chạy `evalkit` trước khi ghi.
+- **Dùng AI** — Mình dùng AI để hỗ trợ chạy `evalkit` trên máy, dự thảo mã và bằng chứng triage, soát độc lập phần của Việt Anh, và đối chiếu số trong báo cáo với slide. Các số trong lượt soát được kiểm lại bằng kết quả chạy `evalkit` và các bảng của nhóm.
