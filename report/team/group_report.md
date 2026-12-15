@@ -12,10 +12,10 @@ Recall gộp v1 = 83,4% (5683 / 6816), v2 = 79,8% (5438 / 6816). Chênh lệch =
 
 | Nguyên nhân | Số episode trong mẫu v2 | Số đã phân loại dùng làm mẫu số |
 | --- | --- | --- |
-| MDL | …/40 | 40 |
-| LBL | …/40 | 40 |
-| SNS | …/40 | 40 |
-| PRC | …/40 | 40 |
+| MDL | 21 | 40 |
+| LBL | 8 | 40 |
+| SNS | 6 | 40 |
+| PRC | 5 | 40 |
 
 Bảng trên chỉ mô tả mẫu v2. Mẫu ưu tiên tối đa 24 episode loại `id/cls/yaw/size` và các episode `miss/fp` dài ít nhất 3 frame, nên tỉ lệ trong mẫu **không** ước lượng được tỉ lệ trên tổng 1009 episode.
 
@@ -41,12 +41,17 @@ Giả định và giới hạn: các nhóm là dấu hiệu, không phải nhãn
 
 ## Căn cứ sửa nhãn
 
-`fixes.csv` (Phong, nộp ở tag `fixes-d28`) có 15 thao tác, gồm 11 `delete_label`, 2 `split` và 2 `merge`.
+`fixes.csv` (Phong, nộp ở tag `fixes-d28`) dùng đủ 30 thao tác: 12 xóa, 5 tách, 4 gộp, 3 sửa class, 6 sửa kích thước.
 
-- **Xóa 53 hộp (11 thao tác `delete_label`):**
-  - 35 hộp thuộc 7 track có 0 điểm LiDAR trong hộp và không khớp dự đoán nào của v1 lẫn v2. Nhóm đã xem BEV vùng lân cận để loại trừ trường hợp vật thật bị lệch hộp.
+- **Xóa 58 hộp (12 `delete_label`):**
+  - 40 hộp thuộc 8 track có 0 điểm LiDAR trong hộp và không khớp dự đoán nào của v1 lẫn v2. Nhóm đã xem BEV vùng lân cận để loại trừ trường hợp vật thật bị lệch hộp.
   - 18 hộp thuộc 4 track là hộp trùng: mỗi hộp chồng lên một nhãn khác ở cùng frame với BEV IoU ≥ 0,7 (xem phát hiện 5).
-- **Sửa ID (2 `split` + 2 `merge`, sequence_05 f33):** hai track nhãn bị đổi chéo ID từ f33. Mỗi track nhảy khoảng 4 m theo phương ngang sang đúng vị trí của track kia, và mang theo kích thước của track kia. Hai cặp split và merge trả ID về đúng vật.
+- **Sửa ID (5 `split` + 4 `merge`):**
+  - Hai cặp track nhãn bị đổi chéo ID, ở sequence_01 f38 và sequence_05 f33. Từ frame đó, mỗi track mang vị trí và kích thước của track kia.
+  - Một track ở sequence_04 nhảy khoảng 14 m theo phương ngang tại f28, tức là hai vật khác nhau dùng chung một ID, nên được tách.
+- **Sửa class 19 hộp (3 `set_class`)** và **sửa kích thước 36 hộp (6 `set_size`)**.
+
+**Chưa sửa vì đã hết 30 thao tác:** 5 track (22 hộp) có hướng nhãn ngược 180° so với cả dự đoán v1 lẫn v2 đã ghép với hộp đó (lệch hơn 150°). Mỗi frame cần một thao tác `set_yaw`, nên nhóm ghi thành khuyến nghị: đội gán nhãn lật hướng 22 hộp này, rồi đo lại số episode `yaw`.
 
 Nhóm không sửa nhãn nào để khớp với dự đoán v2. Không đưa đoạn sequence_03 f22–30 vào `fixes.csv`, vì đó là lỗi lệch frame (xem phát hiện 3): cần căn lại timestamp, không phải xóa hộp. Chưa có điểm chấm lại từ coach, nên chưa ghi mức chất lượng nhãn được khôi phục.
 
@@ -58,10 +63,10 @@ Nhóm không sửa nhãn nào để khớp với dự đoán v2. Không đưa đ
 
 | # | Nguyên nhân gốc | Bằng chứng (số) | Khuyến nghị | Ưu tiên |
 | --- | --- | --- | --- | --- |
-| 1 | MDL: v2 bỏ sót class 5 | Recall class 5: 84,5% (441/522) → 44,3% (231/522). Có 210/245 hộp mất thuộc class 5. Các class khác chỉ −0,6 điểm. | Đội mô hình tìm thay đổi giữa v1 và v2 ảnh hưởng class 5 (dữ liệu huấn luyện, ngưỡng score, NMS theo class), sửa rồi đo lại recall class 5 trên cùng 522 hộp | Cao |
+| 1 | MDL: v2 bỏ sót class 5 | Recall class 5: 84,5% (441/522) → 44,3% (231/522). Có 210/245 hộp mất thuộc class 5. Các class khác chỉ −0,6 điểm. Ở IoU 0,1, v2 vẫn chỉ 44,8% (234/522) so với 85,1% (444/522) của v1, nên đây là lỗi phát hiện chứ không phải lỗi định vị. Ở các hộp class 5 khớp được, diện tích BEV của dự đoán so với nhãn có trung vị 1,00, nên v2 không làm co hộp người đi bộ. | Đội mô hình tìm thay đổi giữa v1 và v2 ảnh hưởng class 5 (dữ liệu huấn luyện, ngưỡng score, NMS theo class), sửa rồi đo lại recall class 5 trên cùng 522 hộp | Cao |
 | 2 | MDL: tracker v2 đổi ID nhiều hơn | IDSW 49 → 94. Nếu chỉ đếm khi frame liền kề thì 27 → 51. Tăng ở cả 5 sequence (seq02: 0 → 11). | Kiểm bước liên kết track của v2. Báo IDSW riêng theo class trong lần phát hành sau | Cao |
 | 3 | PRC: nhãn seq03 f22–30 lệch 1 frame sau khoảng đứt ở f21 | Số hộp khớp dự đoán ở f+1: 110/118 (v1) và 109/118 (v2). Chỉ 9/118 khớp cùng frame. 78/118 hộp có 0 điểm. | Căn lại timestamp nhãn của đoạn này theo dữ liệu, không sửa từng hộp. Thêm bước kiểm tự động: đếm hộp 0 điểm theo frame ngay sau mỗi khoảng đứt | Trung bình (không gây suy giảm v1 → v2, nhưng hạ recall tuyệt đối) |
-| 4 | LBL / SNS (chưa tách được): hộp nhãn 0 điểm | 649/6816 hộp (9,5%) có 0 điểm, trong đó 78 hộp do lỗi số 3. Recall ở nhóm này là 7,1% (46/649, v1) và 6,9% (45/649, v2). | Rà 536 hộp còn lại (571 trừ 35 hộp đã xóa trong `fixes.csv`) trên BEV: vật bị che thật thì giữ, hộp ma thì xóa. Đo lại recall khi đã bỏ hộp ma | Trung bình |
+| 4 | LBL / SNS (chưa tách được): hộp nhãn 0 điểm | 649/6816 hộp (9,5%) có 0 điểm, trong đó 78 hộp do lỗi số 3. Recall ở nhóm này là 7,1% (46/649, v1) và 6,9% (45/649, v2). | Rà 531 hộp còn lại (571 trừ 40 hộp đã xóa trong `fixes.csv`) trên BEV: vật bị che thật thì giữ, hộp ma thì xóa. Đo lại recall khi đã bỏ hộp ma | Trung bình |
 | 5 | Nghi PRC: hộp trùng từ dữ liệu nguồn, nhãn và dự đoán cùng trùng | 31 cặp nhãn chồng nhau (BEV IoU ≥ 0,7, cùng frame): seq01 25, seq02 1, seq03 2, seq05 3. 28/31 cặp là class 1 + class 2, cả 31 cặp đều có điểm ở cả hai hộp. 27/31 cặp có đúng 2 hộp dự đoán chồng lên (IoU ≥ 0,3) với cùng cặp class (27/27), giống nhau ở v1 và v2. 4 cặp còn lại (seq01 f40, 45, 48, 54) chỉ mất một hộp dự đoán ở cả hai bản. Ở các cặp này, ghép theo class thì nhãn và dự đoán khớp đúng. Lỗi `cls` chỉ xuất hiện khi ghép không xét class, vì IoU của hai cách ghép gần như bằng nhau. | Đội dữ liệu kiểm bước ghép nguồn chú thích và khử trùng hộp tại đó. Đội đánh giá báo kèm số lỗi `cls` khi ghép theo class, để tách lỗi do ghép khỏi lỗi nhầm class thật | Trung bình (không gây suy giảm v1 → v2, vì hai bản giống nhau ở cả 31 cặp) |
 | 6 | MDL: v2 co chiều dài hộp class 3 (Tùng) | Trên 125 hộp nhãn class 3 khớp được ở cả hai bản: chiều dài hộp dự đoán / chiều dài nhãn có trung vị 0,62 ở v2 và 1,00 ở v1. 125/125 hộp của v2 có tỉ lệ dưới 0,75, v1 là 0/125. Recall class 3 không đổi ở IoU 0,3, nên chỉ số gộp không thấy lỗi này. | Đội mô hình kiểm phần hồi quy kích thước cho class 3 của v2. Báo kèm sai số kích thước theo class trong thẻ phát hành | Cao (xe dài bị co khoảng 38% chiều dài, ảnh hưởng tính khoảng cách và lập kế hoạch đường đi) |
 
