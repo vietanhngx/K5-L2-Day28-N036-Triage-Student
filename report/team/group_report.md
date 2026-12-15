@@ -4,7 +4,7 @@ Một trang. Chỉ ghi số tổng hợp; không dán ảnh, nhãn hay số li�
 
 ## Kết luận ngắn (2 câu)
 
-Nhóm tái lập đúng số công bố (recall 83,4% → 79,8%, IDSW 49 → 94), nhưng kết luận "do nhãn" không đứng vững. Hai bản chấm trên cùng 6816 hộp nhãn, v2 mất 245 hộp mà v1 khớp được, và 210/245 trong số đó là class 5 (recall 84,5% → 44,3%). Nhóm đề nghị **Rework v2** trước khi phát hành, đồng thời sửa riêng lỗi lệch frame nhãn ở sequence_03 (f22–30). Lỗi lệch frame này làm cả hai bản cùng mất điểm.
+Nhóm tái lập đúng số công bố (recall 83,4% → 79,8%, IDSW 49 → 94), nhưng kết luận "do nhãn" không đứng vững: trên cùng 6816 hộp nhãn, v2 mất 245 hộp mà v1 khớp được và 210 hộp trong đó là class 5 (recall 84,5% → 44,3%). Nhóm đề nghị **Rework v2** trước khi phát hành và sửa riêng lỗi lệch frame nhãn ở sequence_03 (f22–30), vì lỗi này làm cả hai bản cùng mất điểm.
 
 ## Suy giảm recall và phân loại nguyên nhân
 
@@ -35,7 +35,7 @@ Bảng trên chỉ mô tả mẫu v2. Mẫu ưu tiên tối đa 24 episode loạ
 - **Cảm biến không giải thích được.** Hộp thưa điểm (1–7 điểm) có recall thấp ở cả hai bản, v2 chỉ mất thêm 1. Ở dải ≥ 50 m, recall v1 = 74,5% và v2 = 74,4%.
 - **Khoảng đứt không có tỉ lệ mất cao hơn mức chung.** Gần khoảng đứt mất 45/1077 = 4,2%, hộp ≥ 8 điểm ở xa khoảng đứt mất 198/4914 = 4,0%. Vì vậy khoảng đứt không giải thích được phần mất thêm.
 - **Có lỗi quy trình rõ ở sequence_03, frame 22–30, ngay sau khoảng đứt ở f21: nhãn lệch 1 frame.** Trong 118 hộp nhãn của đoạn này, chỉ 9 hộp khớp dự đoán cùng frame (ở cả v1 và v2), còn số hộp khớp dự đoán ở frame f+1 là 110 với v1 và 109 với v2. 78/118 hộp có 0 điểm LiDAR. Lỗi này làm cả hai bản cùng mất điểm (v2 không làm mất thêm hộp nào ở f22–30), nên nó hạ recall tuyệt đối mà không giải thích được chênh lệch v1 → v2. 78 hộp này nằm trong tổng 649 hộp 0 điểm (21 hộp ở f22 thuộc dòng khoảng đứt, 57 hộp ở f23–30 thuộc dòng 0 điểm), nhưng nguyên nhân là PRC, không phải LBL. Đoạn f23–30 nằm ngoài vùng 2 frame quanh khoảng đứt, nên phép đo theo vùng khoảng đứt không bắt được. Khuyến nghị: căn lại timestamp giữa nhãn và dữ liệu, không sửa từng hộp.
-- **Ngoài class 5, suy giảm vẫn mang hình dạng lỗi mô hình.** 147/245 hộp (60%) là vật gần, đủ điểm mà v1 khớp được còn v2 bỏ sót. Dải 10–20 m giảm 8,4 điểm (89,2% → 80,8%, n = 1171), lặp lại ở 4/5 sequence. IDSW tăng 49 → 94; nếu chỉ đếm khi frame liền kề thì 27 → 51.
+- **Vật gần, đủ điểm vẫn bị v2 bỏ sót.** 147/245 hộp mất (60%) cách xe dưới 30 m, có ít nhất 8 điểm và nằm ngoài vùng khoảng đứt; 125 hộp trong đó là class 5, 22 hộp thuộc class khác. Dải 10–20 m giảm 8,4 điểm (89,2% → 80,8%, n = 1171), lặp lại ở 4/5 sequence. IDSW tăng 49 → 94; nếu chỉ đếm khi frame liền kề thì 27 → 51.
 
 Giả định và giới hạn: các nhóm là dấu hiệu, không phải nhãn chuẩn. Ngưỡng 8 điểm và 30 m do nhóm chọn. Hộp nhãn sai vị trí nhưng vẫn có điểm vẫn rơi vào nhóm "MDL?". Kết luận: **chưa đủ chứng cứ để quy chính xác từng điểm phần trăm** cho từng nguyên nhân. Dữ liệu hỗ trợ nhận định rằng phần lớn trong 3,6 điểm giảm là do v2, không phải do nhãn như đội mô hình kết luận.
 
@@ -50,6 +50,15 @@ Giả định và giới hạn: các nhóm là dấu hiệu, không phải nhãn
   - Hai cặp track nhãn bị đổi chéo ID, ở sequence_01 f38 và sequence_05 f33. Từ frame đó, mỗi track mang vị trí và kích thước của track kia.
   - Một track ở sequence_04 nhảy khoảng 14 m theo phương ngang tại f28, tức là hai vật khác nhau dùng chung một ID, nên được tách.
 - **Sửa class 19 hộp (3 `set_class`)** và **sửa kích thước 36 hộp (6 `set_size`)**.
+
+| Dòng trong `fixes.csv` | Lý do và phép đo đã kiểm |
+| --- | --- |
+| 1–7, 30 | Hộp ma: 40 hộp thuộc 8 track, 0 điểm LiDAR ở mọi frame |
+| 8–11 | Nhãn trùng: 18 hộp, BEV IoU ≥ 0,7 với một nhãn khác ở cùng frame |
+| 12–15, 16–19 | Hai cặp track tráo ID, từ sequence_05 f33 và sequence_01 f38; mỗi track nhảy ngang khoảng 4 m |
+| 20 | Một ID dùng cho hai vật, nhảy khoảng 14 m ở sequence_04 f28 |
+| 21–23 | Đổi class 2 thành class 1 cho 19 hộp: kích thước gần trung vị class 1 và khác xa class 2 |
+| 24–29 | 36 hộp thuộc 6 track bị phình tới 1,7 lần giữa track: trả về kích thước ở các frame trước khi phình. Ở 4 track đủ điểm để đo, gần như toàn bộ điểm LiDAR nằm gọn trong kích thước này; 2 track còn lại ít điểm nên dựa vào tính nhất quán của nhãn, kém chắc hơn |
 
 **Chưa sửa vì đã hết 30 thao tác:** 5 track (22 hộp) có hướng nhãn ngược với chiều xe chạy. Chiều xe chạy lấy từ độ dời tâm hộp nhãn giữa hai frame liền nhau, sau khi bù chuyển động của xe ego. Cả 22 hộp đều lệch 174–180° so với chiều chạy, còn các frame khác của cùng track chỉ lệch 1–2°. Trên toàn bộ 2552 hộp class 1–3 đang chạy trên 2 m/s, 2365 hộp lệch dưới 30°, nên phép đo đáng tin. 3/22 hộp thuộc đoạn vật chạy chậm, khoảng 0,8 m/s, nên kém chắc hơn. Căn cứ dựa trên dữ liệu nhãn và chuyển động, không dựa trên dự đoán của mô hình. Mỗi frame cần một thao tác `set_yaw`, nên nhóm ghi thành khuyến nghị: đội gán nhãn lật hướng 22 hộp này, rồi đo lại số episode `yaw`.
 

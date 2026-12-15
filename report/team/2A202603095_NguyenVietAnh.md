@@ -37,4 +37,6 @@
 
 ## Công cụ AI
 
-Tôi dùng Claude để lập phân công, viết và chạy script cho T2–T4, kiểm `fixes.csv` và PR #1, soạn nháp `metrics_repro.md`, `slices.md` và báo cáo này.
+Tôi dùng Claude để lập phân công, viết và chạy script cho T2–T4, kiểm `fixes.csv` và PR #1, soạn nháp `metrics_repro.md`, `slices.md` và báo cáo này. Coach cho phép dùng AI hỗ trợ.
+
+Kết quả được các thành viên kiểm lại: Phong tính độc lập các số T2 và khớp 60/60 ô, Phú so lại từng hộp và cũng ra 245 hộp mất, Hân soát chéo cả 8 episode 9–16, Phong duyệt 15 thao tác bổ sung trước khi gắn tag.
