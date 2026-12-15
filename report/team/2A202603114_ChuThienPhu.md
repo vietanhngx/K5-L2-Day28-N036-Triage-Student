@@ -14,7 +14,6 @@
 
 ## Kiểm chứng và điều đã học
 
-- **Kết quả đã kiểm:** đội mô hình cho rằng suy giảm do nhãn. Nhóm so từng hộp nhãn giữa hai bản: v2 làm mất 245 hộp mà v1 khớp được, không khớp thêm hộp nào, và 210/245 hộp mất là class 5 (recall 84,5% → 44,3%, n = 522). Bỏ 625 hộp nhãn 0 điểm ra, v1 vẫn hơn v2 3,9 điểm (5638/6191 so với 5394/6191). Vậy lỗi nhãn không giải thích được phần chênh lệch.
-- **Cách kiểm:** các tỉ lệ đều ghi tử số và mẫu số. Mình kiểm tổng các nhóm bằng đúng 6816 hộp và 245 TP chênh lệch. Thành viên khác chỉ ra mình bỏ sót class 5 và lệch frame ở seq03; mình đo lại hai điểm này trước khi đưa vào báo cáo.
+- **Kết quả đã kiểm:** đội mô hình cho rằng suy giảm do nhãn. Nhóm so từng hộp nhãn giữa hai bản: v2 làm mất 245 hộp mà v1 khớp được, không khớp thêm hộp nào, và 210/245 hộp mất là class 5 (recall 84,5% → 44,3%, n = 522). Bỏ cả 649 hộp nhãn 0 điểm ra, v1 vẫn hơn v2 4,0 điểm (5637/6167 so với 5393/6167). Vậy lỗi nhãn không giải thích được phần chênh lệch.
+- **Cách kiểm:** các tỉ lệ đều ghi tử số và mẫu số. Mình kiểm tổng các nhóm bằng đúng 6816 hộp và 245 TP chênh lệch. Thành viên khác chỉ ra mình bỏ sót class 5 và lệch frame ở seq03. Phong soát độc lập và phát hiện mình gọi 625 là tổng hộp 0 điểm, trong khi tổng đúng là 649. Mình đo lại từng điểm trước khi sửa. Riêng số hộp khớp ở f+1 là 110 với v1 và 109 với v2, nên báo cáo ghi cả hai.
 - **Điều đã học:** lỗi nhãn chung cho cả hai bản làm giảm recall tuyệt đối nhưng không gây ra chênh lệch giữa hai bản. Muốn quy chênh lệch cho nguyên nhân nào thì phải so cùng hộp, cùng frame. Một chỉ số gộp (−3,6 điểm) che mất việc suy giảm dồn vào một class.
-- **Dùng AI:** coach đã cho phép. Mình dùng Claude Code để viết và chạy script đo trên máy. Gói dữ liệu không được tải lên, nhưng kết quả đo (số tổng hợp, và số đo của 8 episode mình phân loại) có đi qua Claude. Mỗi con số mình đều chạy lại `evalkit` và kiểm tổng trước khi ghi.
