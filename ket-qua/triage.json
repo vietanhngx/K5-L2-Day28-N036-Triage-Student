@@ -136,13 +136,13 @@
   },
   {
     "ep": "04-miss-L1185-10",
-    "root_cause": "LBL",
-    "evidence": "Bỏ sót f10–12 ở cả v1 và v2. Hộp nhãn có 0 điểm LiDAR khi lấy dữ liệu ở cả frame f−1, f và f+1, nên loại giả thuyết lệch frame (PRC). Trong bán kính 3 m quanh tâm nhãn có 0 điểm, dự đoán gần nhất cách 13,8–44 m. Ở f9 hộp chỉ có 1–2 điểm. Hộp ma, cách xe 48,5 m. Giả thuyết còn lại: SNS (vật bị che hoàn toàn), nhưng không có vật nào được dự đoán ở gần."
+    "root_cause": "SNS",
+    "evidence": "Hộp nhãn có 0 điểm LiDAR ở cả 3/3 frame lỗi (frame 10–12), còn 3 frame khác của track có từ 55 đến 68 điểm, nên vật có thật. v1 cũng bỏ sót 3/3 frame này. Sequence_04 mất điểm hàng loạt: frame 10–12 có 40/74 hộp nhãn 0 điểm, frame 13–15 có 24/71, trong khi frame 4–9 chỉ 2/148. Giả thuyết còn lại là LBL (hộp ma), nhưng track có điểm ở các frame khác nên không chọn. Phép đo thêm: kiểm vùng góc quét bị mất điểm ở các frame này."
   },
   {
     "ep": "04-miss-L1209-12",
-    "root_cause": "LBL",
-    "evidence": "Bỏ sót f12–14 ở cả v1 và v2. Ở f11 hộp có 109 điểm và khớp dự đoán (cách 0,1 m), nhưng f12–14 có 0 điểm khi lấy dữ liệu ở cả f−1, f, f+1, nên loại giả thuyết PRC. Trong bán kính 3 m có 0 điểm, dự đoán gần nhất cách 14,5–24,7 m. Nhãn bị kéo dài thêm 3 frame sau khi vật đã ra khỏi vùng có điểm: hộp ma ở cuối track (track dài 6 frame)."
+    "root_cause": "SNS",
+    "evidence": "Hộp nhãn có 0 điểm LiDAR ở cả 3/3 frame lỗi (frame 12–14), còn 3 frame khác của track có từ 18 đến 988 điểm, nên vật có thật. v1 cũng bỏ sót 3/3 frame này. Sequence_04 mất điểm hàng loạt: frame 10–12 có 40/74 hộp nhãn 0 điểm, frame 13–15 có 24/71, trong khi frame 4–9 chỉ 2/148. Giả thuyết còn lại là LBL (hộp ma), nhưng track có điểm ở các frame khác nên không chọn. Phép đo thêm: kiểm vùng góc quét bị mất điểm ở các frame này."
   },
   {
     "ep": "04-miss-L1393-52",
