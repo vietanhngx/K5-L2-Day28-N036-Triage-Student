@@ -51,7 +51,7 @@ Giả định và giới hạn: các nhóm là dấu hiệu, không phải nhãn
   - Một track ở sequence_04 nhảy khoảng 14 m theo phương ngang tại f28, tức là hai vật khác nhau dùng chung một ID, nên được tách.
 - **Sửa class 19 hộp (3 `set_class`)** và **sửa kích thước 36 hộp (6 `set_size`)**.
 
-**Chưa sửa vì đã hết 30 thao tác:** 5 track (22 hộp) có hướng nhãn ngược 180° so với cả dự đoán v1 lẫn v2 đã ghép với hộp đó (lệch hơn 150°). Mỗi frame cần một thao tác `set_yaw`, nên nhóm ghi thành khuyến nghị: đội gán nhãn lật hướng 22 hộp này, rồi đo lại số episode `yaw`.
+**Chưa sửa vì đã hết 30 thao tác:** 5 track (22 hộp) có hướng nhãn ngược với chiều xe chạy. Chiều xe chạy lấy từ độ dời tâm hộp nhãn giữa hai frame liền nhau, sau khi bù chuyển động của xe ego. Cả 22 hộp đều lệch 174–180° so với chiều chạy, còn các frame khác của cùng track chỉ lệch 1–2°. Trên toàn bộ 2552 hộp class 1–3 đang chạy trên 2 m/s, 2365 hộp lệch dưới 30°, nên phép đo đáng tin. 3/22 hộp thuộc đoạn vật chạy chậm, khoảng 0,8 m/s, nên kém chắc hơn. Căn cứ dựa trên dữ liệu nhãn và chuyển động, không dựa trên dự đoán của mô hình. Mỗi frame cần một thao tác `set_yaw`, nên nhóm ghi thành khuyến nghị: đội gán nhãn lật hướng 22 hộp này, rồi đo lại số episode `yaw`.
 
 Nhóm không sửa nhãn nào để khớp với dự đoán v2. Không đưa đoạn sequence_03 f22–30 vào `fixes.csv`, vì đó là lỗi lệch frame (xem phát hiện 3): cần căn lại timestamp, không phải xóa hộp. Chưa có điểm chấm lại từ coach, nên chưa ghi mức chất lượng nhãn được khôi phục.
 
