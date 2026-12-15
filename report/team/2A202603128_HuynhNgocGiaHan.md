@@ -26,4 +26,4 @@
   - Một chỉ số gộp (−3,6 điểm) che mất việc suy giảm tập trung vào một class. Cắt theo class và đặt một lát đối chứng cùng điều kiện mới tách được "dữ liệu khó" khỏi "mô hình kém".
   - Lỗi chung cho cả hai bản, như nhãn lệch 1 frame ở `sequence_03` frame 22–30 (recall 7,6% ở cả hai bản), hạ recall tuyệt đối nhưng không giải thích được chênh lệch giữa hai bản.
   - IDSW phụ thuộc nhiều vào cách đếm (49 → 94, hoặc 27 → 51 nếu chỉ đếm ở frame liền kề), nên phải ghi rõ định nghĩa đi kèm số.
-- **Dùng AI** — Mình dùng AI để hỗ trợ chạy `evalkit` trên máy, dự thảo mã và bằng chứng triage, soát độc lập phần của Việt Anh, và đối chiếu số trong báo cáo với slide. Các số trong lượt soát được kiểm lại bằng kết quả chạy `evalkit` và các bảng của nhóm.
+- **Dùng AI** — coach cho phép. Mình dùng Claude Code để dự thảo bằng chứng triage, soát phần của Việt Anh, đối chiếu số trong báo cáo với slide và soạn nháp báo cáo này. Số tổng hợp và số đo của 16 episode (8 mình phân loại, 8 mình soát) có đi qua Claude. Mình kiểm lại bằng `evalkit` và các bảng của nhóm.
