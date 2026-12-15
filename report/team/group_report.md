@@ -4,7 +4,7 @@ Một trang. Chỉ ghi số tổng hợp; không dán ảnh, nhãn hay số li�
 
 ## Kết luận ngắn (2 câu)
 
-…
+Nhóm tái lập đúng số công bố (recall 83,4% → 79,8%, IDSW 49 → 94), nhưng kết luận "do nhãn" không đứng vững. Hai bản chấm trên cùng 6816 hộp nhãn, v2 mất 245 hộp mà v1 khớp được, và 210/245 trong số đó là class 5 (recall 84,5% → 44,3%). Nhóm đề nghị **Rework v2** trước khi phát hành, đồng thời sửa riêng lỗi lệch frame nhãn ở sequence_03 (f22–30). Lỗi lệch frame này làm cả hai bản cùng mất điểm.
 
 ## Suy giảm recall và phân loại nguyên nhân
 
@@ -46,21 +46,24 @@ Ghi số thứ tự thao tác trong `fixes.csv`, lý do và phép đo LiDAR đã
 
 | # | Nguyên nhân gốc | Bằng chứng (số) | Khuyến nghị | Ưu tiên |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
+| 1 | MDL: v2 bỏ sót class 5 | Recall class 5: 84,5% (441/522) → 44,3% (231/522). Có 210/245 hộp mất thuộc class 5. Các class khác chỉ −0,6 điểm. | Đội mô hình tìm thay đổi giữa v1 và v2 ảnh hưởng class 5 (dữ liệu huấn luyện, ngưỡng score, NMS theo class), sửa rồi đo lại recall class 5 trên cùng 522 hộp | Cao |
+| 2 | MDL: tracker v2 đổi ID nhiều hơn | IDSW 49 → 94. Nếu chỉ đếm khi frame liền kề thì 27 → 51. Tăng ở cả 5 sequence (seq02: 0 → 11). | Kiểm bước liên kết track của v2. Báo IDSW riêng theo class trong lần phát hành sau | Cao |
+| 3 | PRC: nhãn seq03 f22–30 lệch 1 frame sau khoảng đứt ở f21 | 110/118 hộp nhãn khớp dự đoán ở f+1, chỉ 9/118 khớp cùng frame. 78/118 hộp có 0 điểm. | Căn lại timestamp nhãn của đoạn này theo dữ liệu, không sửa từng hộp. Thêm bước kiểm tự động: đếm hộp 0 điểm theo frame ngay sau mỗi khoảng đứt | Trung bình (không gây suy giảm v1 → v2, nhưng hạ recall tuyệt đối) |
+| 4 | LBL / SNS (chưa tách được): hộp nhãn 0 điểm | 625/6816 hộp (9,2%) có 0 điểm, trong đó 78 hộp do lỗi số 3. Recall ở nhóm này là 7,2% (v1) và 7,0% (v2). | Rà 547 hộp còn lại trên BEV: vật bị che thật thì giữ, hộp ma thì xóa. Đo lại recall khi đã bỏ hộp ma | Trung bình |
 
 ## Recall có trọng số theo class
 
-Ghi trọng số dương của từng class nhãn và lý do chọn. Dùng cùng bộ trọng số cho v1 và v2.
+Trọng số: class 4 và 5 là 2, class 1–3 là 1. Lý do: kích thước trung vị của nhãn cho thấy class 4 (2,3×0,8×1,4 m) và class 5 (0,8×0,8×1,7 m) là người đi xe hai bánh và người đi bộ. Đây là nhóm dễ tổn thương, bỏ sót thì hậu quả nặng nhất. Dùng cùng trọng số và cùng cách khớp (BEV IoU ≥ 0,3, tham lam, không xét class) cho v1 và v2.
 
 | Phiên bản | Tổng trọng số hộp nhãn đã khớp | Tổng trọng số mọi hộp nhãn | Recall có trọng số |
 | --- | --- | --- | --- |
-| v1 | | | |
-| v2 | | | |
+| v1 | 7231 | 8658 | 83,5% |
+| v2 | 6762 | 8658 | 78,1% |
 
-So với recall thường, mức chênh lệch v1 → v2 thay đổi thế nào? Báo IDSW riêng theo số lần đổi ID.
+Mẫu số 8658 = 6816 hộp + 1320 hộp class 4 + 522 hộp class 5 (mỗi hộp class 4–5 tính thêm 1). Chênh lệch v1 → v2 tăng từ 3,6 điểm (recall thường) lên **5,4 điểm** (có trọng số), vì phần v2 bỏ sót dồn vào class 5. Chỉ dùng recall thường sẽ đánh giá thấp mức độ nghiêm trọng của suy giảm.
 
-## Quyết định: Release / Hold / Rework — điều kiện: …
+IDSW báo riêng, tính theo số lần đổi ID: v1 = 49, v2 = 94. Nếu chỉ đếm khi lần khớp trước ở frame liền kề thì v1 = 27, v2 = 51.
+
+## Quyết định: Rework v2 — điều kiện: recall class 5 của v2 không thấp hơn v1 (441/522) quá 2 điểm, và IDSW không cao hơn v1 (49) trên cùng 5 sequence, cùng giao thức
 
 Chi tiết trong `ket-qua/decision.md`.
