@@ -46,8 +46,8 @@
   },
   {
     "ep": "02-size-L1140-4",
-    "root_cause": "LBL",
-    "evidence": "Kích thước: v1 hợp với nhãn 9/9 frame, v2 lệch 9/9. Giả thuyết còn lại: LBL: kích thước nhãn thay đổi trong track: dài 9,78–12,82 m, rộng 2,58–3,14 m, cao 2,92–3,37 m."
+    "root_cause": "MDL",
+    "evidence": "v2 co ngắn chiều dài hộp ở 9/9 frame: tỉ lệ dài dự đoán / dài nhãn có trung vị 0,61, còn v1 là 0,99 và khớp kích thước nhãn 9/9 frame. Hộp nhãn có trung vị 582 điểm LiDAR, cách xe 38,3 m. Đây là lỗi có hệ thống của v2 ở class 3: 125/125 hộp đã khớp có tỉ lệ dài dưới 0,75 (trung vị 0,62), v1 là 0/125 (trung vị 1,00). Đã cân nhắc LBL (nhãn dài hơn cụm điểm), nhưng v1 chạy trên cùng dữ liệu lại khớp kích thước nhãn nên không chọn."
   },
   {
     "ep": "03-cls-L1144-7",

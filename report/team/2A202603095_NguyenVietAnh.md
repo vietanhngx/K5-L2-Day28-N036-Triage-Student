@@ -9,7 +9,7 @@
 - **T1:** lập phân công trong `TEAM.md`, chốt mã `N036`, lấy mẫu cố định `ket-qua/sample40.json` (id 14, miss 12, cls 5, size 5, fp 4; tổng 1009 episode).
 - **T2:** tái lập số của v1 và v2, rồi đổi từng yếu tố của giao thức (`--iou 0.5`, `--consecutive-idsw`). Đưa bản đầu của `ket-qua/metrics_repro.md` lên repo.
 - **T3:** tìm đoạn nhiều track cùng lỗi, so vùng gần khoảng đứt với phần còn lại, thử lệch frame. Đưa bản đầu của `ket-qua/slices.md` lên repo để cả nhóm soát.
-- **T4:** phân loại episode 9–16: MDL 3, PRC 3, LBL 2. Mã ban đầu do script gán theo ngưỡng số đo; khi xem lại trên `error_triage.html`, tôi đổi một mã từ MDL sang LBL.
+- **T4:** phân loại episode 9–16: MDL 4, PRC 3, LBL 1. Mã ban đầu do script gán theo ngưỡng số đo, tôi xem lại trên `error_triage.html`. Tôi từng đổi episode `size` sang LBL, rồi đổi lại MDL khi Phong và Tùng chỉ ra v2 co ngắn hộp class 3 có hệ thống. Ghép phần của 5 người thành `ket-qua/triage.json`, đủ 40/40.
 - **T5:** kiểm bản đầu `ket-qua/fixes.csv` của Phong: 7 thao tác xóa track, cả 35 hộp có 0 điểm LiDAR và không khớp ở cả hai bản.
 - **T6:** soát và merge PR #1 của Phú (báo cáo nhóm, `decision.md`, slide). Tìm ra số hộp nhãn 0 điểm phải là 649 thay vì 625, và số hộp cần rà là 571 thay vì 547.
 
