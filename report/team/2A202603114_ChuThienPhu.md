@@ -8,7 +8,7 @@
 
 - **T1–T2:** dựng 5 slide (`ket-qua/present.pdf`), viết giả thuyết và giao thức cho slide 1–2. Chạy `evalkit` cho v1 và v2: số của nhóm khớp số công bố (recall 5683/6816 → 5438/6816, IDSW 49 → 94).
 - **T3:** làm lát khoảng cách và gửi Hân ghép vào `ket-qua/slices.md`. 171/245 TP mất nằm ở dải 10–30 m. Dải ≥ 50 m gần như không đổi (74,5% → 74,4%).
-- **T4:** phân loại episode 25–32 trong mẫu `N036`, gửi Việt Anh ghép vào `ket-qua/triage.json`. Bản chốt của nhóm giữ mã của mình ở 5/8 episode. Hai episode `miss` có 0 điểm được đổi từ LBL sang SNS. Một episode `cls` được đổi từ PRC sang MDL: ở đó có cả nhãn trùng lẫn dự đoán trùng, và nhóm cân nhắc giữa hai mã.
+- **T4:** phân loại episode 25–32 trong mẫu `N036`, gửi Việt Anh ghép vào `ket-qua/triage.json`. Bản chốt của nhóm giữ mã của mình ở 5/8 episode. Hai episode `miss` có 0 điểm được đổi từ LBL sang SNS. Ở một episode `cls` có cả nhãn trùng lẫn dự đoán trùng, mình gán MDL lúc đầu. Sau khi Việt Anh đề xuất LBL, mình đo thêm và đề xuất PRC. Việt Anh chốt MDL.
 - **T5:** viết mục "Suy giảm recall và phân loại nguyên nhân" trong `report/team/group_report.md`, so cùng hộp nhãn và cùng frame giữa v1 và v2.
 - **T6:** viết bảng phát hiện, phần recall có trọng số, `ket-qua/decision.md` và slide 5. Điền số chốt vào báo cáo và slide 4:
   - Bảng nguyên nhân: MDL 21, LBL 8, SNS 6, PRC 5 trên 40 episode.
